@@ -1,6 +1,6 @@
 package io.github.mayhemvc.gamesvault.model
 
-// Dados de exemplo: usados só em @Preview e na demo temporária da MainActivity
+// Dados de exemplo: usados só nos @Preview das telas
 object SampleData {
     val eldenRing = GameDetail(
         id = 1,

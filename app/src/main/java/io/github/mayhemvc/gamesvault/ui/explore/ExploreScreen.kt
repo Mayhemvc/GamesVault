@@ -30,7 +30,10 @@ import androidx.compose.ui.unit.sp
 import io.github.mayhemvc.gamesvault.R
 import io.github.mayhemvc.gamesvault.model.GameSummary
 import io.github.mayhemvc.gamesvault.model.SampleData
+import io.github.mayhemvc.gamesvault.ui.components.EmptyState
+import io.github.mayhemvc.gamesvault.ui.components.ErrorState
 import io.github.mayhemvc.gamesvault.ui.components.GameCover
+import io.github.mayhemvc.gamesvault.ui.components.LoadingState
 import io.github.mayhemvc.gamesvault.ui.theme.GamesVaultTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,7 +42,7 @@ fun ExploreScreen(
     query: String,
     onQueryChange: (String) -> Unit,
     onSearch: () -> Unit,
-    results: List<GameSummary>,
+    searchState: SearchState,
     onGameClick: (Int) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -73,9 +76,16 @@ fun ExploreScreen(
                     Text("Buscar")
                 }
             }
-            LazyColumn {
-                items(results, key = { it.id }) { game ->
-                    ResultRow(game = game, onClick = { onGameClick(game.id) })
+            // Uma tela diferente para cada estado da busca
+            when (searchState) {
+                SearchState.Idle -> EmptyState("Digite o nome de um jogo e toque em Buscar.")
+                SearchState.Loading -> LoadingState()
+                SearchState.Empty -> EmptyState("Nenhum jogo encontrado.")
+                is SearchState.Error -> ErrorState(message = searchState.message, onRetry = onSearch)
+                is SearchState.Success -> LazyColumn {
+                    items(searchState.results, key = { it.id }) { game ->
+                        ResultRow(game = game, onClick = { onGameClick(game.id) })
+                    }
                 }
             }
         }
@@ -120,7 +130,7 @@ private fun ExploreScreenPreview() {
             query = "souls",
             onQueryChange = {},
             onSearch = {},
-            results = SampleData.summaries,
+            searchState = SearchState.Success(SampleData.summaries),
             onGameClick = {},
             onBack = {},
         )

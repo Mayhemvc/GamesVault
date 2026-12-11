@@ -202,19 +202,31 @@ private fun ProgressContent(
         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
-        RoundButton(text = "−", description = "Diminuir horas", onClick = onMinusHour)
+        // − desativado em 0; + desativado no total (se o total for conhecido)
+        RoundButton(
+            text = "−",
+            description = "Diminuir horas",
+            enabled = vaultGame.currentHours > 0,
+            onClick = onMinusHour,
+        )
         Spacer(modifier = Modifier.size(16.dp))
-        RoundButton(text = "+", description = "Aumentar horas", onClick = onPlusHour)
+        RoundButton(
+            text = "+",
+            description = "Aumentar horas",
+            enabled = total == null || vaultGame.currentHours < total,
+            onClick = onPlusHour,
+        )
     }
 }
 
 @Composable
-private fun RoundButton(text: String, description: String, onClick: () -> Unit) {
+private fun RoundButton(text: String, description: String, enabled: Boolean, onClick: () -> Unit) {
     IconButton(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier
             .size(40.dp)
-            .background(ProgressButtonGreen, CircleShape)
+            .background(if (enabled) ProgressButtonGreen else Color.Gray, CircleShape)
             .semantics { contentDescription = description }, // leitores de tela
     ) {
         Text(text = text, color = Color.White, fontSize = 20.sp)

@@ -6,6 +6,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import io.github.mayhemvc.gamesvault.navigation.AppNavigation
 import io.github.mayhemvc.gamesvault.ui.theme.GamesVaultTheme
 
@@ -18,7 +21,10 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         setContent {
-            GamesVaultTheme { AppNavigation() }
+            GamesVaultTheme {
+                // Surface aplica o fundo e a cor de texto do tema em todas as telas
+                Surface(modifier = Modifier.fillMaxSize()) { AppNavigation() }
+            }
         }
     }
 }

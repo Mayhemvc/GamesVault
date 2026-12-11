@@ -83,7 +83,7 @@ private fun VaultGameRow(game: VaultGame, onClick: () -> Unit) {
                 game.genre?.let {
                     GenreBadge(text = it, modifier = Modifier.padding(end = 12.dp))
                 }
-                Text(text = "${game.currentHours} horas", fontSize = 14.sp)
+                Text(text = "${game.currentHours}h", fontSize = 14.sp)
             }
         }
     }

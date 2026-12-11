@@ -47,18 +47,12 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-        viewBinding = true
     }
 }
 
 dependencies {
     // Base
     implementation(libs.androidx.core.ktx)
-
-    // Telas XML antigas
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.material)
 
     // Compose 
     implementation(platform(libs.androidx.compose.bom))
